@@ -363,10 +363,11 @@ p("Em muitos sermões o preletor lê um texto base e volta a ele várias vezes: 
 h2("Como usar")
 passos(f"No campo <b>Texto principal do sermão</b>, digite a passagem: {c('2 Coríntios 4:1')}.",
        f"Confira ao lado do campo o que o aplicativo entendeu: {c('→ 2 Coríntios 4:1')}. Se aparecer "
-       f"{c('não entendi')}, reescreva com o nome do livro por extenso e o capítulo.",
+       f"{c('não entendi')}, reescreva com o nome do livro por extenso ou a abreviação.",
        "Em <b>Voltar a ele</b>, escolha quantos segundos esperar depois de outra citação. O padrão é 60.")
-p("O campo aceita o que você escreveria normalmente: “2 Coríntios 4:1”, “2 corintios 4 1”, "
-  "“Salmo 23”, “segunda coríntios quatro um”. É preciso informar pelo menos o livro e o capítulo.")
+p("O campo aceita o mesmo que o envio de uma passagem: “2 Coríntios 4:1”, “2 corintios 4 1”, "
+  "“2Co 4:1”, “Salmo 23”. Só o livro também vale (“2 Coríntios”): a volta vai para o começo "
+  "dele até o preletor citar um capítulo desse livro, que passa a ser o ponto de retorno.")
 h2("O que acontece durante o sermão")
 tabela(["Momento", "O que o aplicativo faz"], [
     ["O preletor cita “Romanos oito vinte e oito”.",
@@ -575,8 +576,8 @@ tabela(["O que aparece", "Causa provável", "O que fazer"], [
     ["Erro: Instale a fala em português (Brasil) no Windows",
      "Motor Windows escolhido sem o pacote de fala.", "Siga os passos do capítulo 9 ou use outro motor."],
     ["“não entendi” ao lado do texto principal",
-     "Falta um livro e um capítulo que o aplicativo reconheça.",
-     "Escreva o nome do livro por extenso, seguido do capítulo: “2 Coríntios 4:1”."],
+     "Falta um livro que o aplicativo reconheça.",
+     "Escreva o nome do livro por extenso ou a abreviação: “2 Coríntios 4:1”, “2Co 4:1”."],
     ["O Holyrics volta para uma passagem de outro culto",
      "O texto principal ficou salvo do sermão anterior.",
      "Digite o texto de hoje ou apague o campo."],

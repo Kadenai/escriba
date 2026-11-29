@@ -219,7 +219,8 @@ class App:
     def _mudar_principal(self, *_):
         texto = self.v["principal"].get().strip()
         ref = interpretar(texto)
-        self.principal = (ref.livro, ref.capitulo, ref.versiculo) if ref and ref.capitulo else None
+        # Só o livro também vale, como no envio: "2 Coríntios" volta ao começo do livro.
+        self.principal = (ref.livro, ref.capitulo, ref.versiculo) if ref else None
         if self.principal:
             self.detector.situar(*self.principal)
             self.lido.set(f"→ {rotulo(*self.principal)}")
@@ -392,14 +393,16 @@ class App:
                 self.envio.set(f"Transcrição não gravada: {erro}")
 
     def _marcar_volta(self, ref):
-        """Citação dentro do texto principal o faz avançar; fora dele, arma a volta."""
+        """Citação dentro do texto principal o faz avançar; fora dele, arma a volta. Se o texto
+        principal é só o livro, o primeiro capítulo citado dele vira o ponto de volta."""
         if self.volta:
             self.raiz.after_cancel(self.volta)
             self.volta = None
         if not self.principal:
             return
-        if (ref.livro, ref.capitulo) == self.principal[:2]:
-            self.principal = ref.livro, ref.capitulo, ref.versiculo or self.principal[2]
+        livro, capitulo, versiculo = self.principal
+        if ref.livro == livro and capitulo in (None, ref.capitulo):
+            self.principal = livro, ref.capitulo, ref.versiculo or versiculo
             self.lido.set(f"→ {rotulo(*self.principal)}")
         else:
             self.volta = self.raiz.after(self._inteiro("retorno") * 1000, self._voltar)

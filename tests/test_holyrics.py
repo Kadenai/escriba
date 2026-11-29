@@ -1,7 +1,7 @@
 import holyrics
 
 
-def test_projetar_envia_input_ids(monkeypatch):
+def test_projetar_envia_ids_na_raiz(monkeypatch):
     chamadas = []
 
     def fake_chamar(host, porta, token, acao, dados):
@@ -11,7 +11,7 @@ def test_projetar_envia_input_ids(monkeypatch):
     holyrics.projetar("127.0.0.1", 8091, "tok", 43, 3, 16)
 
     assert chamadas == [
-        ("127.0.0.1", 8091, "tok", "ShowVerse", {"input": {"ids": ["43003016"]}})
+        ("127.0.0.1", 8091, "tok", "ShowVerse", {"ids": ["43003016"]})
     ]
 
 
@@ -25,7 +25,7 @@ def test_projetar_intervalo_envia_todos_ids(monkeypatch):
     holyrics.projetar("127.0.0.1", 8091, "tok", 19, 23, 1, 3)
 
     assert chamadas == [
-        ("ShowVerse", {"input": {"ids": ["19023001", "19023002", "19023003"]}})
+        ("ShowVerse", {"ids": ["19023001", "19023002", "19023003"]})
     ]
 
 

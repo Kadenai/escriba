@@ -29,4 +29,6 @@ def selecionar(host, porta, token, livro, capitulo=None, versiculo=None):
 
 def projetar(host, porta, token, livro, capitulo, versiculo, fim=None):
     ids = [_id(livro, capitulo, v) for v in range(versiculo, (fim or versiculo) + 1)]
-    chamar(host, porta, token, "ShowVerse", {"input": {"ids": ids}})
+    # Os IDs vão na raiz do corpo: o Holyrics procura "id", "ids" e "references" ali mesmo.
+    # O "input" da documentação é o próprio corpo; embrulhado nele, o pedido dá "não encontrado".
+    chamar(host, porta, token, "ShowVerse", {"ids": ids})
